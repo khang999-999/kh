@@ -1,110 +1,188 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>🎮 Boost Hub</title>
+  <meta charset="UTF-8">
+  <title>pkhang iOS</title>
   <style>
     body {
-      background: linear-gradient(135deg, #1e1e2f, #2e003e);
-      font-family: 'Segoe UI', sans-serif;
-      color: white;
-      padding: 20px;
-      text-align: center;
-      animation: shimmer 8s infinite;
-    }
-
-    h1 {
-      font-size: 26px;
-      background: linear-gradient(to right, #ff00ff, #00ffff, #ffff00);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: glow 2s infinite alternate;
-    }
-
-    .btn, .file-select, .success {
-      margin-top: 15px;
-      background-color: rgba(255, 255, 255, 0.1);
-      border: 1px solid #fff;
-      color: white;
-      padding: 12px 20px;
-      font-size: 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 80%;
-      transition: 0.3s ease;
-    }
-
-    .btn:hover {
-      background-color: #00ffff88;
-    }
-
-    .switch {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("https://i.ibb.co/vVsZfYj/sharingan.jpg") no-repeat center center/cover;
+      color: #ff2b2b;
       display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      margin: 10px auto;
-      width: 80%;
-      font-size: 17px;
+      height: 100vh;
     }
 
-    .switch input {
-      transform: scale(1.5);
+    .panel {
+      background: rgba(0,0,0,0.75);
+      border: 2px solid #ff2b2b;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 0 25px #ff2b2b;
+      animation: glow 3s infinite alternate;
     }
 
     @keyframes glow {
-      from { text-shadow: 0 0 5px #ff00ff; }
-      to { text-shadow: 0 0 20px #00ffff; }
+      from { box-shadow: 0 0 15px #ff2b2b; }
+      to { box-shadow: 0 0 35px #ff0000; }
     }
 
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
+    h1, h2 { margin: 10px 0; }
+
+    .btn {
+      margin-top: 20px;
+      background: #ff2b2b;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #e60000; }
+
+    .switch {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ff2b2b;
+      padding: 10px;
+      border-radius: 8px;
     }
 
-    .success {
-      display: none;
-      background-color: #00ff7f55;
-      font-weight: bold;
-      animation: glow 1.5s infinite alternate;
+    .switch input {
+      accent-color: #ff2b2b;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .log {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 14px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid #ff2b2b;
+      border-radius: 8px;
+      background: rgba(255, 43, 43, 0.1);
     }
   </style>
 </head>
 <body>
-  <h1>🎮 BOOST MENU – SABALA UI</h1>
+  <div class="panel">
+    <h1>Pkhang iOS</h1>
+    <h2>Pkhang PANEL</h2>
+    <p>Dev: ducvucheater | C#, HTML</p>
+    <p>Owner: SolarTech VN+</p>
 
-  <div class="switch">
-    <label>Fix Delay</label>
-    <input type="checkbox" id="fixDelay" />
+    <button class="btn" onclick="inject()">⚡ INJECTION</button>
+
+    <div class="switch">
+      <span>⚡ SCREENBUFF iOS</span>
+      <input type="checkbox" onchange="toggleFeature(this, 'Screenbuff iOS')">
+    </div>
+
+    <div class="switch">
+      <span>⚡ FIX VIBRATION</span>
+      <input type="checkbox" onchange="toggleFeature(this, 'Fix Vibration')">
+    </div>
+
+    <div class="switch">
+      <span>⚡ DRAG CONTROL</span>
+      <input type="checkbox" onchange="toggleFeature(this, 'Drag Control')">
+    </div>
+
+    <div class="switch">
+      <span>⚡ AIM DRAG PRO</span>
+      <input type="checkbox" onchange="toggleFeature(this, 'AIM DRAG PRO')">
+    </div>
+
+    <div class="log" id="logBox">
+      [LOG] Panel khởi động...
+    </div>
   </div>
-
-  <div class="switch">
-    <label>Buff Sensitivity</label>
-    <input type="checkbox" id="buffSensi" />
-  </div>
-
-  <div class="switch">
-    <label>Fix Vibration</label>
-    <input type="checkbox" id="fixVibration" />
-  </div>
-
-  <input class="file-select" type="file" id="fileInput" />
-  
-  <button class="btn" onclick="runBoost()">🚀 Bắt đầu chạy</button>
-  
-  <div class="success" id="successMsg">✅ Đã chạy thành công!</div>
 
   <script>
-    function runBoost() {
-      const delay = document.getElementById('fixDelay').checked;
-      const sensi = document.getElementById('buffSensi').checked;
-      const vibrate = document.getElementById('fixVibration').checked;
-      const file = document.getElementById('fileInput').files[0];
-
-      console.log("Đang bật: ", { delay, sensi, vibrate, file });
-
+    // Fake Injection
+    function inject() {
+      log("[INJECTION] Đang inject config vào hệ thống...");
       setTimeout(() => {
-        document.getElementById('successMsg').style.display = 'block';
-      }, 1000);
+        log("✅ Injection thành công!");
+        alert("🔥 Pkhang Config đã Inject!");
+      }, 1500);
+    }
+
+    // Hook sang backend (bro thay URL thành server/mobileconfig của mình)
+    function enableRealEffect(feature) {
+      log(`🚀 [HOOK] Bật ${feature} trong Game Engine...`);
+      fetch(`http://localhost:6969/enable?feature=${encodeURIComponent(feature)}`)
+        .then(res => log(`✅ ${feature} đã áp dụng vào game!`))
+        .catch(err => log(`❌ Lỗi khi bật ${feature}: ${err}`));
+    }
+
+    function disableRealEffect(feature) {
+      log(`⚠️ [HOOK] Tắt ${feature} trong Game Engine...`);
+      fetch(`http://localhost:6969/disable?feature=${encodeURIComponent(feature)}`)
+        .then(res => log(`🛑 ${feature} đã tắt trong game!`))
+        .catch(err => log(`❌ Lỗi khi tắt ${feature}: ${err}`));
+    }
+
+    // Toggle Feature
+    function toggleFeature(checkbox, feature) {
+      if (checkbox.checked) {
+        log(`🔛 ${feature} đã bật!`);
+        enableRealEffect(feature);
+
+        if (feature === "Screenbuff iOS") {
+          document.body.style.filter = "brightness(1.25) contrast(1.25) saturate(1.2)";
+          document.body.style.transition = "all 0.3s ease";
+        }
+
+        if (feature === "Fix Vibration") {
+          navigator.vibrate([100, 50, 100, 50, 200]);
+        }
+
+        if (feature === "Drag Control") {
+          document.body.style.transition = "all 0.05s ease-in-out";
+        }
+
+        if (feature === "AIM DRAG PRO") {
+          let dragInterval = setInterval(() => {
+            document.body.style.transform = "scale(1.02)";
+            setTimeout(() => {
+              document.body.style.transform = "scale(1)";
+            }, 100);
+          }, 200);
+          checkbox.dragInterval = dragInterval;
+        }
+
+      } else {
+        log(`🔴 ${feature} đã tắt!`);
+        disableRealEffect(feature);
+
+        if (feature === "Screenbuff iOS") {
+          document.body.style.filter = "none";
+        }
+        if (feature === "AIM DRAG PRO") {
+          clearInterval(checkbox.dragInterval);
+          document.body.style.transform = "none";
+        }
+      }
+    }
+
+    // Log ra console UI
+    function log(msg) {
+      const box = document.getElementById("logBox");
+      box.innerHTML += "<br>" + msg;
+      box.scrollTop = box.scrollHeight;
     }
   </script>
 </body>
